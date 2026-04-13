@@ -1,60 +1,68 @@
 import React from 'react';
-import { 
-  Box, 
-  Container, 
-  Typography, 
-  Button, 
-  Grid, 
-  Card, 
-  CardContent,
-  Stack,
-  useTheme,
-  Paper,
-  Divider
-} from '@mui/material';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
-import SpeedIcon from '@mui/icons-material/Speed';
-import BarChartIcon from '@mui/icons-material/BarChart';
-import DownloadDoneIcon from '@mui/icons-material/DownloadDone';
-import SecurityIcon from '@mui/icons-material/Security';
+import { Link as RouterLink } from 'react-router-dom';
+import { Eye, Bell, Zap, BarChart3, CircleCheck, Shield } from 'lucide-react';
 
 const Landing = () => {
-  const theme = useTheme();
-  const navigate = useNavigate();
+  const iconWrap = 'mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-sky-500/15 text-sky-400';
 
   const features = [
     {
-      icon: <VisibilityIcon sx={{ fontSize: 40, color: theme.palette.primary.main }} />,
+      icon: (
+        <div className={iconWrap}>
+          <Eye className="h-8 w-8" />
+        </div>
+      ),
       title: 'Real-time Monitoring',
-      description: 'Get instant visibility into your website performance and availability 24/7.'
+      description:
+        'Get instant visibility into your website performance and availability 24/7.',
     },
     {
-      icon: <NotificationsActiveIcon sx={{ fontSize: 40, color: theme.palette.primary.main }} />,
+      icon: (
+        <div className={iconWrap}>
+          <Bell className="h-8 w-8" />
+        </div>
+      ),
       title: 'Instant Alerts',
-      description: 'Receive immediate notifications via email when your websites go down.'
+      description: 'Receive immediate notifications via email when your websites go down.',
     },
     {
-      icon: <SpeedIcon sx={{ fontSize: 40, color: theme.palette.primary.main }} />,
+      icon: (
+        <div className={iconWrap}>
+          <Zap className="h-8 w-8" />
+        </div>
+      ),
       title: 'Response Time Tracking',
-      description: 'Track response times and identify performance bottlenecks before they impact users.'
+      description:
+        'Track response times and identify performance bottlenecks before they impact users.',
     },
     {
-      icon: <BarChartIcon sx={{ fontSize: 40, color: theme.palette.primary.main }} />,
+      icon: (
+        <div className={iconWrap}>
+          <BarChart3 className="h-8 w-8" />
+        </div>
+      ),
       title: 'Detailed Analytics',
-      description: 'Visualize uptime statistics and performance metrics with interactive charts.'
+      description: 'Visualize uptime statistics and performance metrics with interactive charts.',
     },
     {
-      icon: <DownloadDoneIcon sx={{ fontSize: 40, color: theme.palette.primary.main }} />,
+      icon: (
+        <div className={iconWrap}>
+          <CircleCheck className="h-8 w-8" />
+        </div>
+      ),
       title: 'Downtime History',
-      description: 'Access comprehensive logs of past incidents to identify patterns.'
+      description: 'Access comprehensive logs of past incidents to identify patterns.',
     },
     {
-      icon: <SecurityIcon sx={{ fontSize: 40, color: theme.palette.primary.main }} />,
+      icon: (
+        <div className={iconWrap}>
+          <Shield className="h-8 w-8" />
+        </div>
+      ),
       title: 'SSL Monitoring',
-      description: 'Get notified before your SSL certificates expire to maintain secure connections.'
-    }
+      description:
+        'Get notified before your SSL certificates expire to maintain secure connections.',
+    },
   ];
 
   const pricingPlans = [
@@ -66,9 +74,9 @@ const Landing = () => {
         'Monitor up to 3 websites',
         '5-minute check interval',
         'Email notifications',
-        '24 hours of history'
+        '24 hours of history',
       ],
-      buttonText: 'Get Started'
+      buttonText: 'Get Started',
     },
     {
       title: 'Pro',
@@ -79,10 +87,10 @@ const Landing = () => {
         '1-minute check interval',
         'Email & SMS notifications',
         '30 days of history',
-        'Custom status pages'
+        'Custom status pages',
       ],
       buttonText: 'Try Pro',
-      highlighted: true
+      highlighted: true,
     },
     {
       title: 'Enterprise',
@@ -94,427 +102,245 @@ const Landing = () => {
         'Priority support',
         'API access',
         'Custom integrations',
-        '1 year of history'
+        '1 year of history',
       ],
-      buttonText: 'Contact Us'
-    }
+      buttonText: 'Contact Us',
+    },
   ];
 
+  const footerLink = 'text-sm text-zinc-500 transition hover:text-zinc-300';
+
   return (
-    <Box sx={{ 
-      bgcolor: 'background.default', 
-      color: 'text.primary',
-      minHeight: '100vh'
-    }}>
-      {/* Hero Section */}
-      <Box 
-        sx={{ 
-          background: `linear-gradient(to right, ${theme.palette.primary.dark}, ${theme.palette.primary.main})`,
-          pt: 10,
-          pb: 6
-        }}
-      >
-        <Container maxWidth="lg">
-          <Grid container spacing={4} alignItems="center">
-            <Grid item xs={12} md={7}>
-              <Typography 
-                variant="h2" 
-                component="h1" 
-                sx={{ 
-                  fontWeight: 'bold',
-                  color: 'white',
-                  mb: 2
-                }}
-              >
+    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      <section className="bg-gradient-to-r from-sky-900 to-sky-600 px-4 pb-16 pt-12 sm:pb-20 sm:pt-16 md:pt-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid items-center gap-10 md:grid-cols-12 md:gap-8">
+            <div className="text-center md:col-span-7 md:text-left">
+              <h1 className="mb-4 text-3xl font-bold text-white sm:text-4xl md:text-5xl">
                 Know when your website is down before your customers do
-              </Typography>
-              <Typography 
-                variant="h6" 
-                sx={{ 
-                  color: 'rgba(255, 255, 255, 0.8)',
-                  mb: 4
-                }}
-              >
-                Reliable website monitoring with instant alerts when your site goes down. Get detailed uptime analytics to ensure maximum availability.
-              </Typography>
-              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-                <Button 
-                  variant="contained" 
-                  color="secondary" 
-                  size="large"
-                  component={RouterLink}
+              </h1>
+              <p className="mb-8 text-base text-white/80 sm:text-lg md:text-xl">
+                Reliable website monitoring with instant alerts when your site goes down. Get detailed
+                uptime analytics to ensure maximum availability.
+              </p>
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:justify-start sm:gap-4">
+                <RouterLink
                   to="/register"
-                  sx={{ 
-                    borderRadius: 2,
-                    py: 1.5,
-                    px: 4,
-                    fontSize: '1rem'
-                  }}
+                  className="rounded-xl bg-pink-400 px-8 py-3 text-center text-base font-semibold text-zinc-950 shadow-lg transition hover:bg-pink-300"
                 >
                   Start Monitoring Free
-                </Button>
-                <Button 
-                  variant="outlined" 
-                  color="inherit" 
-                  size="large"
-                  component={RouterLink}
+                </RouterLink>
+                <RouterLink
                   to="/login"
-                  sx={{ 
-                    borderRadius: 2,
-                    py: 1.5,
-                    px: 4,
-                    fontSize: '1rem',
-                    borderColor: 'white',
-                    color: 'white',
-                    '&:hover': {
-                      borderColor: 'white',
-                      backgroundColor: 'rgba(255, 255, 255, 0.1)'
-                    }
-                  }}
+                  className="rounded-xl border-2 border-white px-8 py-3 text-center text-base font-semibold text-white transition hover:bg-white/10"
                 >
                   Login
-                </Button>
-              </Stack>
-            </Grid>
-            <Grid item xs={12} md={5} sx={{ display: { xs: 'none', md: 'block' } }}>
-              <Box 
-                component="img"
-                src="hero-dashboard.svg" 
+                </RouterLink>
+              </div>
+            </div>
+            <div className="hidden md:col-span-5 md:block">
+              <img
+                src="hero-dashboard.svg"
                 alt="Dashboard Preview"
-                sx={{ 
-                  width: '100%',
-                  maxWidth: 500,
-                  borderRadius: 2,
-                  boxShadow: 4
-                }}
+                className="mx-auto w-full max-w-md rounded-xl shadow-2xl lg:max-w-lg"
               />
-            </Grid>
-          </Grid>
-        </Container>
-      </Box>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      {/* Features Section */}
-      <Container maxWidth="lg" sx={{ py: 10 }}>
-        <Box sx={{ textAlign: 'center', mb: 8 }}>
-          <Typography 
-            variant="h3" 
-            component="h2" 
-            gutterBottom
-            sx={{ fontWeight: 'bold' }}
-          >
+      <section className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+        <div className="mb-12 text-center md:mb-16">
+          <h2 className="mb-4 text-3xl font-bold sm:text-4xl md:text-5xl">
             Everything you need to ensure uptime
-          </Typography>
-          <Typography 
-            variant="h6" 
-            sx={{ 
-              maxWidth: 700,
-              mx: 'auto',
-              color: 'text.secondary'
-            }}
-          >
-            Our monitoring platform gives you complete visibility into your website's performance and availability.
-          </Typography>
-        </Box>
-
-        <Grid container spacing={4}>
+          </h2>
+          <p className="mx-auto max-w-2xl text-lg text-zinc-400">
+            Our monitoring platform gives you complete visibility into your website&apos;s performance
+            and availability.
+          </p>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature, index) => (
-            <Grid item xs={12} sm={6} md={4} key={index}>
-              <Card 
-                sx={{ 
-                  height: '100%',
-                  borderRadius: 2,
-                  transition: 'transform 0.3s, box-shadow 0.3s',
-                  '&:hover': {
-                    transform: 'translateY(-5px)',
-                    boxShadow: 6
-                  }
-                }}
-              >
-                <CardContent sx={{ p: 4 }}>
-                  <Box sx={{ display: 'flex', justifyContent: 'center', mb: 2 }}>
-                    {feature.icon}
-                  </Box>
-                  <Typography 
-                    variant="h5" 
-                    component="h3" 
-                    gutterBottom
-                    sx={{ 
-                      textAlign: 'center',
-                      fontWeight: 'medium'
-                    }}
-                  >
-                    {feature.title}
-                  </Typography>
-                  <Typography 
-                    variant="body1" 
-                    sx={{ 
-                      textAlign: 'center',
-                      color: 'text.secondary'
-                    }}
-                  >
-                    {feature.description}
-                  </Typography>
-                </CardContent>
-              </Card>
-            </Grid>
+            <div
+              key={index}
+              className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-8 transition hover:-translate-y-1 hover:shadow-xl"
+            >
+              {feature.icon}
+              <h3 className="mb-3 text-center text-xl font-semibold text-zinc-100">{feature.title}</h3>
+              <p className="text-center text-zinc-400">{feature.description}</p>
+            </div>
           ))}
-        </Grid>
-      </Container>
+        </div>
+      </section>
 
-      {/* Pricing Section */}
-      <Box sx={{ bgcolor: 'background.paper', py: 10 }}>
-        <Container maxWidth="lg">
-          <Box sx={{ textAlign: 'center', mb: 8 }}>
-            <Typography 
-              variant="h3" 
-              component="h2" 
-              gutterBottom
-              sx={{ fontWeight: 'bold' }}
-            >
-              Simple, transparent pricing
-            </Typography>
-            <Typography 
-              variant="h6" 
-              sx={{ 
-                maxWidth: 700,
-                mx: 'auto',
-                color: 'text.secondary'
-              }}
-            >
-              Whether you're monitoring a single website or an entire network, we have a plan that fits your needs.
-            </Typography>
-          </Box>
-
-          <Grid container spacing={4} justifyContent="center">
+      <section className="bg-zinc-900/60 py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="mb-12 text-center md:mb-16">
+            <h2 className="mb-4 text-3xl font-bold sm:text-4xl md:text-5xl">Simple, transparent pricing</h2>
+            <p className="mx-auto max-w-2xl text-lg text-zinc-400">
+              Whether you&apos;re monitoring a single website or an entire network, we have a plan
+              that fits your needs.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
             {pricingPlans.map((plan, index) => (
-              <Grid item xs={12} sm={6} md={4} key={index}>
-                <Paper 
-                  elevation={plan.highlighted ? 6 : 1}
-                  sx={{ 
-                    p: 4,
-                    height: '100%',
-                    borderRadius: 2,
-                    position: 'relative',
-                    overflow: 'hidden',
-                    border: plan.highlighted ? `2px solid ${theme.palette.primary.main}` : 'none'
-                  }}
+              <div
+                key={index}
+                className={`relative flex flex-col rounded-2xl border p-8 ${
+                  plan.highlighted
+                    ? 'border-sky-500 bg-zinc-900 shadow-lg shadow-sky-900/20'
+                    : 'border-zinc-800 bg-zinc-950/80'
+                }`}
+              >
+                {plan.highlighted && (
+                  <div className="absolute right-0 top-6 origin-center translate-x-6 rotate-45 bg-sky-500 px-10 py-1 text-xs font-semibold text-white">
+                    Popular
+                  </div>
+                )}
+                <h3 className="text-xl font-bold text-zinc-100">{plan.title}</h3>
+                <div className="mt-4 flex items-baseline gap-1">
+                  <span className="text-4xl font-bold text-zinc-50">{plan.price}</span>
+                  <span className="text-zinc-500">/{plan.period}</span>
+                </div>
+                <hr className="my-6 border-zinc-800" />
+                <ul className="mb-8 flex-1 space-y-3">
+                  {plan.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-zinc-300">
+                      <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <RouterLink
+                  to="/register"
+                  className={`block w-full rounded-xl py-3 text-center text-base font-semibold transition ${
+                    plan.highlighted
+                      ? 'bg-sky-500 text-zinc-950 hover:bg-sky-400'
+                      : 'border border-sky-500/50 text-sky-400 hover:bg-sky-500/10'
+                  }`}
                 >
-                  {plan.highlighted && (
-                    <Box 
-                      sx={{ 
-                        position: 'absolute',
-                        top: 15,
-                        right: -30,
-                        transform: 'rotate(45deg)',
-                        backgroundColor: theme.palette.primary.main,
-                        color: 'white',
-                        py: 0.5,
-                        px: 4
-                      }}
-                    >
-                      Popular
-                    </Box>
-                  )}
-                  <Typography 
-                    variant="h5" 
-                    component="h3" 
-                    gutterBottom
-                    sx={{ fontWeight: 'bold' }}
-                  >
-                    {plan.title}
-                  </Typography>
-                  <Box sx={{ display: 'flex', alignItems: 'baseline', mb: 2 }}>
-                    <Typography 
-                      variant="h3" 
-                      component="span" 
-                      sx={{ fontWeight: 'bold' }}
-                    >
-                      {plan.price}
-                    </Typography>
-                    <Typography 
-                      variant="subtitle1" 
-                      component="span" 
-                      sx={{ ml: 1, color: 'text.secondary' }}
-                    >
-                      /{plan.period}
-                    </Typography>
-                  </Box>
-                  <Divider sx={{ my: 2 }} />
-                  <Stack spacing={2} sx={{ mb: 4 }}>
-                    {plan.features.map((feature, idx) => (
-                      <Box 
-                        key={idx} 
-                        sx={{ 
-                          display: 'flex',
-                          alignItems: 'center'
-                        }}
-                      >
-                        <DownloadDoneIcon 
-                          fontSize="small" 
-                          sx={{ 
-                            mr: 1,
-                            color: theme.palette.primary.main
-                          }} 
-                        />
-                        <Typography variant="body1">{feature}</Typography>
-                      </Box>
-                    ))}
-                  </Stack>
-                  <Button 
-                    variant={plan.highlighted ? "contained" : "outlined"} 
-                    color={plan.highlighted ? "primary" : "primary"}
-                    fullWidth
-                    size="large"
-                    sx={{ 
-                      borderRadius: 2,
-                      py: 1.5
-                    }}
-                    component={RouterLink}
-                    to="/register"
-                  >
-                    {plan.buttonText}
-                  </Button>
-                </Paper>
-              </Grid>
+                  {plan.buttonText}
+                </RouterLink>
+              </div>
             ))}
-          </Grid>
-        </Container>
-      </Box>
+          </div>
+        </div>
+      </section>
 
-      {/* Call To Action */}
-      <Box 
-        sx={{ 
-          py: 10,
-          background: `linear-gradient(to right, ${theme.palette.primary.dark}, ${theme.palette.primary.main})`
-        }}
-      >
-        <Container maxWidth="md">
-          <Box sx={{ textAlign: 'center' }}>
-            <Typography 
-              variant="h3" 
-              component="h2" 
-              gutterBottom
-              sx={{ 
-                fontWeight: 'bold',
-                color: 'white'
-              }}
-            >
-              Start monitoring your websites today
-            </Typography>
-            <Typography 
-              variant="h6" 
-              sx={{ 
-                mb: 4,
-                color: 'rgba(255, 255, 255, 0.8)'
-              }}
-            >
-              Set up in minutes. No credit card required for free accounts.
-            </Typography>
-            <Button 
-              variant="contained" 
-              color="secondary" 
-              size="large"
-              component={RouterLink}
-              to="/register"
-              sx={{ 
-                borderRadius: 2,
-                py: 1.5,
-                px: 4,
-                fontSize: '1.1rem'
-              }}
-            >
-              Get Started Free
-            </Button>
-          </Box>
-        </Container>
-      </Box>
+      <section className="bg-gradient-to-r from-sky-900 to-sky-600 px-4 py-16 md:py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="mb-4 text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+            Start monitoring your websites today
+          </h2>
+          <p className="mb-8 text-lg text-white/80">
+            Set up in minutes. No credit card required for free accounts.
+          </p>
+          <RouterLink
+            to="/register"
+            className="inline-block rounded-xl bg-pink-400 px-8 py-3 text-base font-semibold text-zinc-950 shadow-lg transition hover:bg-pink-300"
+          >
+            Get Started Free
+          </RouterLink>
+        </div>
+      </section>
 
-      {/* Footer */}
-      <Box sx={{ bgcolor: 'background.paper', py: 6 }}>
-        <Container maxWidth="lg">
-          <Grid container spacing={4}>
-            <Grid item xs={12} md={4}>
-              <Typography variant="h6" gutterBottom>
-                Uptime Monitor
-              </Typography>
-              <Typography variant="body2" color="text.secondary">
+      <footer className="border-t border-zinc-800 bg-zinc-900/40 py-12">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-5">
+            <div className="md:col-span-1">
+              <h3 className="mb-3 font-semibold text-zinc-200">Uptime Monitor</h3>
+              <p className="text-sm text-zinc-500">
                 We help you keep your websites online and performing at their best.
-              </Typography>
-            </Grid>
-            <Grid item xs={6} md={2}>
-              <Typography variant="subtitle1" gutterBottom>
-                Product
-              </Typography>
-              <Stack spacing={1}>
-                <Typography variant="body2" component={RouterLink} to="/features" sx={{ textDecoration: 'none', color: 'text.secondary' }}>
-                  Features
-                </Typography>
-                <Typography variant="body2" component={RouterLink} to="/pricing" sx={{ textDecoration: 'none', color: 'text.secondary' }}>
-                  Pricing
-                </Typography>
-                <Typography variant="body2" component={RouterLink} to="/customers" sx={{ textDecoration: 'none', color: 'text.secondary' }}>
-                  Customers
-                </Typography>
-              </Stack>
-            </Grid>
-            <Grid item xs={6} md={2}>
-              <Typography variant="subtitle1" gutterBottom>
-                Resources
-              </Typography>
-              <Stack spacing={1}>
-                <Typography variant="body2" component={RouterLink} to="/docs" sx={{ textDecoration: 'none', color: 'text.secondary' }}>
-                  Documentation
-                </Typography>
-                <Typography variant="body2" component={RouterLink} to="/blog" sx={{ textDecoration: 'none', color: 'text.secondary' }}>
-                  Blog
-                </Typography>
-                <Typography variant="body2" component={RouterLink} to="/support" sx={{ textDecoration: 'none', color: 'text.secondary' }}>
-                  Support
-                </Typography>
-              </Stack>
-            </Grid>
-            <Grid item xs={6} md={2}>
-              <Typography variant="subtitle1" gutterBottom>
-                Company
-              </Typography>
-              <Stack spacing={1}>
-                <Typography variant="body2" component={RouterLink} to="/about" sx={{ textDecoration: 'none', color: 'text.secondary' }}>
-                  About Us
-                </Typography>
-                <Typography variant="body2" component={RouterLink} to="/careers" sx={{ textDecoration: 'none', color: 'text.secondary' }}>
-                  Careers
-                </Typography>
-                <Typography variant="body2" component={RouterLink} to="/contact" sx={{ textDecoration: 'none', color: 'text.secondary' }}>
-                  Contact
-                </Typography>
-              </Stack>
-            </Grid>
-            <Grid item xs={6} md={2}>
-              <Typography variant="subtitle1" gutterBottom>
-                Legal
-              </Typography>
-              <Stack spacing={1}>
-                <Typography variant="body2" component={RouterLink} to="/privacy" sx={{ textDecoration: 'none', color: 'text.secondary' }}>
-                  Privacy
-                </Typography>
-                <Typography variant="body2" component={RouterLink} to="/terms" sx={{ textDecoration: 'none', color: 'text.secondary' }}>
-                  Terms
-                </Typography>
-                <Typography variant="body2" component={RouterLink} to="/security" sx={{ textDecoration: 'none', color: 'text.secondary' }}>
-                  Security
-                </Typography>
-              </Stack>
-            </Grid>
-          </Grid>
-          <Box sx={{ mt: 6, pt: 4, borderTop: `1px solid ${theme.palette.divider}`, textAlign: 'center' }}>
-            <Typography variant="body2" color="text.secondary">
-              © {new Date().getFullYear()} Uptime Monitor. All rights reserved.
-            </Typography>
-          </Box>
-        </Container>
-      </Box>
-    </Box>
+              </p>
+            </div>
+            <div>
+              <h4 className="mb-3 text-sm font-semibold text-zinc-300">Product</h4>
+              <ul className="space-y-2">
+                <li>
+                  <RouterLink to="/features" className={footerLink}>
+                    Features
+                  </RouterLink>
+                </li>
+                <li>
+                  <RouterLink to="/pricing" className={footerLink}>
+                    Pricing
+                  </RouterLink>
+                </li>
+                <li>
+                  <RouterLink to="/customers" className={footerLink}>
+                    Customers
+                  </RouterLink>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="mb-3 text-sm font-semibold text-zinc-300">Resources</h4>
+              <ul className="space-y-2">
+                <li>
+                  <RouterLink to="/docs" className={footerLink}>
+                    Documentation
+                  </RouterLink>
+                </li>
+                <li>
+                  <RouterLink to="/blog" className={footerLink}>
+                    Blog
+                  </RouterLink>
+                </li>
+                <li>
+                  <RouterLink to="/support" className={footerLink}>
+                    Support
+                  </RouterLink>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="mb-3 text-sm font-semibold text-zinc-300">Company</h4>
+              <ul className="space-y-2">
+                <li>
+                  <RouterLink to="/about" className={footerLink}>
+                    About Us
+                  </RouterLink>
+                </li>
+                <li>
+                  <RouterLink to="/careers" className={footerLink}>
+                    Careers
+                  </RouterLink>
+                </li>
+                <li>
+                  <RouterLink to="/contact" className={footerLink}>
+                    Contact
+                  </RouterLink>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="mb-3 text-sm font-semibold text-zinc-300">Legal</h4>
+              <ul className="space-y-2">
+                <li>
+                  <RouterLink to="/privacy" className={footerLink}>
+                    Privacy
+                  </RouterLink>
+                </li>
+                <li>
+                  <RouterLink to="/terms" className={footerLink}>
+                    Terms
+                  </RouterLink>
+                </li>
+                <li>
+                  <RouterLink to="/security" className={footerLink}>
+                    Security
+                  </RouterLink>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="mt-10 border-t border-zinc-800 pt-8 text-center text-sm text-zinc-500">
+            © {new Date().getFullYear()} Uptime Monitor. All rights reserved.
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 };
 
-export default Landing; 
+export default Landing;

@@ -1,8 +1,8 @@
 const express = require('express');
 const mongoose = require('mongoose');
-const cors = require('cors');
 const dotenv = require('dotenv');
 dotenv.config();
+const cors = require('cors');
 const http = require('http');
 const socketIo = require('socket.io');
 const monitorService = require('./services/monitorService');
@@ -40,10 +40,12 @@ app.use((req, res, next) => {
 });
 
 // Database connection
-mongoose.connect(process.env.MONGODB_URI, {
+mongoose.connect(process.env.MONGODB_URI,
+  {
   useNewUrlParser: true,
   useUnifiedTopology: true
-})
+}
+)
 .then(() => console.log('Connected to MongoDB'))
 .catch(err => console.error('MongoDB connection error:', err));
 

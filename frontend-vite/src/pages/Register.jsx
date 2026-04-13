@@ -1,15 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate, Link as RouterLink } from 'react-router-dom';
-import {
-  Container,
-  Box,
-  Typography,
-  TextField,
-  Button,
-  Link,
-  Alert,
-  CircularProgress
-} from '@mui/material';
+import { Loader2 } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 
 const Register = () => {
@@ -23,7 +14,6 @@ const Register = () => {
   const { register, user } = useContext(AuthContext);
 
   useEffect(() => {
-    // If user is already authenticated, redirect to dashboard
     if (user) {
       navigate('/');
     }
@@ -31,7 +21,6 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Form submitted with:', { username, email, password });
 
     if (password !== confirmPassword) {
       return setError('Passwords do not match');
@@ -40,7 +29,7 @@ const Register = () => {
     try {
       setError('');
       setLoading(true);
-      
+
       await register(username, email, password);
       navigate('/');
     } catch (err) {
@@ -51,90 +40,95 @@ const Register = () => {
     }
   };
 
+  const inputClass =
+    'mt-2 block w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-zinc-100 placeholder:text-zinc-500 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500';
+
   return (
-    <Container component="main" maxWidth="xs">
-      <Box
-        sx={{
-          marginTop: 8,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-        }}
-      >
-        <Typography component="h1" variant="h5">
-          Sign up
-        </Typography>
-        {error && (
-          <Alert severity="error" sx={{ mt: 2, width: '100%' }}>
-            {error}
-          </Alert>
-        )}
-        <Box component="form" onSubmit={handleSubmit} sx={{ mt: 1 }}>
-          <TextField
-            margin="normal"
-            required
-            fullWidth
+    <div className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-4 pb-12">
+      <h1 className="text-center text-2xl font-semibold text-zinc-50">Sign up</h1>
+      {error && (
+        <div
+          className="mt-4 rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+          role="alert"
+        >
+          {error}
+        </div>
+      )}
+      <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+        <div>
+          <label htmlFor="username" className="text-sm font-medium text-zinc-300">
+            Username
+          </label>
+          <input
             id="username"
-            label="Username"
             name="username"
             autoComplete="username"
-            autoFocus
+            required
+            className={inputClass}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
           />
-          <TextField
-            margin="normal"
-            required
-            fullWidth
+        </div>
+        <div>
+          <label htmlFor="email" className="text-sm font-medium text-zinc-300">
+            Email Address
+          </label>
+          <input
             id="email"
-            label="Email Address"
             name="email"
+            type="email"
             autoComplete="email"
+            required
+            className={inputClass}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <TextField
-            margin="normal"
-            required
-            fullWidth
-            name="password"
-            label="Password"
-            type="password"
+        </div>
+        <div>
+          <label htmlFor="password" className="text-sm font-medium text-zinc-300">
+            Password
+          </label>
+          <input
             id="password"
+            name="password"
+            type="password"
             autoComplete="new-password"
+            required
+            className={inputClass}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-          <TextField
-            margin="normal"
-            required
-            fullWidth
-            name="confirmPassword"
-            label="Confirm Password"
-            type="password"
+        </div>
+        <div>
+          <label htmlFor="confirmPassword" className="text-sm font-medium text-zinc-300">
+            Confirm Password
+          </label>
+          <input
             id="confirmPassword"
+            name="confirmPassword"
+            type="password"
             autoComplete="new-password"
+            required
+            className={inputClass}
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
           />
-          <Button
-            type="submit"
-            fullWidth
-            variant="contained"
-            sx={{ mt: 3, mb: 2 }}
-            disabled={loading}
-          >
-            {loading ? <CircularProgress size={24} /> : 'Sign Up'}
-          </Button>
-          <Box sx={{ textAlign: 'center' }}>
-            <Link component={RouterLink} to="/login" variant="body2">
-              {"Already have an account? Sign in"}
-            </Link>
-          </Box>
-        </Box>
-      </Box>
-    </Container>
+        </div>
+        <button
+          type="submit"
+          disabled={loading}
+          className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-sky-400 disabled:opacity-60"
+        >
+          {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Sign Up'}
+        </button>
+        <p className="text-center text-sm text-zinc-400">
+          <RouterLink to="/login" className="text-sky-400 hover:text-sky-300">
+            Already have an account? Sign in
+          </RouterLink>
+        </p>
+      </form>
+    </div>
   );
 };
 
-export default Register; 
+export default Register;

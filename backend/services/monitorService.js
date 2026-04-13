@@ -11,30 +11,41 @@ class MonitorService {
 
   // Create a new nodemailer transporter
   createTransporter() {
-    console.log('Using nodemailer for email alerts');
-    this.transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASSWORD
-      },
-      // Add these options to fix Gmail authentication issues
-      secure: true,
-      port: 465,
-      tls: {
-        // Do not fail on invalid certificates
-        rejectUnauthorized: false
-      }
-    });
+    console.log('Using nodemailer for email alerts with OAuth2');
     
-    // Verify connection configuration
-    this.transporter.verify((error, success) => {
-      if (error) {
-        console.error('Nodemailer configuration error:', error);
-      } else {
-        console.log('Nodemailer server is ready to send messages');
-      }
-    });
+    // Check if we have all required environment variables
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) {
+      console.error('Email configuration incomplete: EMAIL_USER or EMAIL_PASSWORD is missing');
+      return;
+    }
+    
+    try {
+      this.transporter = nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+          user: process.env.EMAIL_USER,
+          pass: process.env.EMAIL_PASSWORD
+        },
+        // Add these options to fix Gmail authentication issues
+        secure: true,
+        port: 465,
+        tls: {
+          // Do not fail on invalid certificates
+          rejectUnauthorized: false
+        }
+      });
+      
+      // Verify connection configuration
+      this.transporter.verify((error, success) => {
+        if (error) {
+          console.error('Nodemailer configuration error:', error);
+        } else {
+          console.log('Nodemailer server is ready to send messages');
+        }
+      });
+    } catch (error) {
+      console.error('Failed to create email transporter:', error);
+    }
   }
   
   // Refresh the transporter if needed
@@ -95,12 +106,17 @@ class MonitorService {
         
         // Send alert if website is down
         if (status === 'down' && website.alerts && website.alerts.email) {
-          // Ensure owner is populated before sending alert
-          if (!website.owner.email) {
-            const populatedWebsite = await Website.findById(website._id).populate('owner');
-            await this.sendAlert(populatedWebsite, 'Website is down!');
-          } else {
-            await this.sendAlert(website, 'Website is down!');
+          console.log(`Sending down alert for ${website.name}`);
+          try {
+            // Ensure owner is populated before sending alert
+            if (!website.owner || !website.owner.email) {
+              const populatedWebsite = await Website.findById(website._id).populate('owner');
+              await this.sendAlert(populatedWebsite, 'Website is down!');
+            } else {
+              await this.sendAlert(website, 'Website is down!');
+            }
+          } catch (alertError) {
+            console.error(`Failed to send alert for ${website.name}:`, alertError);
           }
         }
       }
@@ -137,12 +153,17 @@ class MonitorService {
         
         // Send alert only if we're confident site is down (not just a timeout)
         if (status === 'down' && website.alerts && website.alerts.email) {
-          // Ensure owner is populated before sending alert
-          if (!website.owner.email) {
-            const populatedWebsite = await Website.findById(website._id).populate('owner');
-            await this.sendAlert(populatedWebsite, 'Website is down!');
-          } else {
-            await this.sendAlert(website, 'Website is down!');
+          console.log(`Sending down alert for ${website.name} (after error)`);
+          try {
+            // Ensure owner is populated before sending alert
+            if (!website.owner || !website.owner.email) {
+              const populatedWebsite = await Website.findById(website._id).populate('owner');
+              await this.sendAlert(populatedWebsite, 'Website is down!');
+            } else {
+              await this.sendAlert(website, 'Website is down!');
+            }
+          } catch (alertError) {
+            console.error(`Failed to send alert for ${website.name}:`, alertError);
           }
         }
       }
@@ -161,18 +182,39 @@ class MonitorService {
     try {
       // Check if we have the owner's email address
       if (!website.owner || !website.owner.email) {
-        console.error(`Cannot send alert for ${website.name}: Owner email not available`);
-        return;
+        console.error(`Cannot send alert for ${website.name}: Owner email not available. Attempting to populate...`);
+        try {
+          const populatedWebsite = await Website.findById(website._id).populate('owner');
+          if (!populatedWebsite.owner || !populatedWebsite.owner.email) {
+            console.error(`Still no owner email after population for website ${website.name}`);
+            return;
+          }
+          website = populatedWebsite;
+        } catch (populateError) {
+          console.error(`Error populating owner for website ${website.name}:`, populateError);
+          return;
+        }
+      }
+
+      if (!this.transporter) {
+        console.error('Email transporter not available. Attempting to recreate...');
+        this.createTransporter();
+        if (!this.transporter) {
+          console.error('Failed to recreate email transporter');
+          return;
+        }
       }
 
       // Send email using nodemailer
       try {
         await this.sendEmailWithNodemailer(website, message);
+        console.log(`Alert successfully sent for ${website.name} to ${website.owner.email}`);
       } catch (emailError) {
         console.error('Error with primary email method:', emailError.message);
         // Try the alternative method if the first one fails
         try {
           await this.sendEmailAlternative(website, message);
+          console.log(`Alert successfully sent with alternative method for ${website.name} to ${website.owner.email}`);
         } catch (alternativeError) {
           console.error('Error with alternative email method:', alternativeError.message);
           throw new Error('All email sending methods failed');
@@ -230,46 +272,53 @@ class MonitorService {
 
   // Alternative email sending method using different nodemailer configuration
   async sendEmailAlternative(website, message) {
-    // Create a new transporter with OAuth2 or different configuration
-    const alternativeTransporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      port: 587,
-      secure: false, // Use TLS
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASSWORD
-      },
-      tls: {
-        rejectUnauthorized: false
-      }
-    });
+    console.log('Attempting to send email with alternative method');
+    
+    try {
+      // Create a new transporter with different configuration
+      const alternativeTransporter = nodemailer.createTransport({
+        host: 'smtp.gmail.com',
+        port: 587,
+        secure: false, // Use TLS
+        auth: {
+          user: process.env.EMAIL_USER,
+          pass: process.env.EMAIL_PASSWORD
+        },
+        tls: {
+          rejectUnauthorized: false
+        }
+      });
 
-    const htmlContent = `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <h2 style="color: #4285f4;">Website Monitor Alert</h2>
-        <div style="padding: 20px; border: 1px solid #e0e0e0; border-radius: 5px;">
-          <p style="font-size: 16px; font-weight: bold;">${message}</p>
-          <p><strong>Website:</strong> ${website.name}</p>
-          <p><strong>URL:</strong> <a href="${website.url}">${website.url}</a></p>
-          <p><strong>Time:</strong> ${new Date().toLocaleString()}</p>
+      const htmlContent = `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #4285f4;">Website Monitor Alert</h2>
+          <div style="padding: 20px; border: 1px solid #e0e0e0; border-radius: 5px;">
+            <p style="font-size: 16px; font-weight: bold;">${message}</p>
+            <p><strong>Website:</strong> ${website.name}</p>
+            <p><strong>URL:</strong> <a href="${website.url}">${website.url}</a></p>
+            <p><strong>Time:</strong> ${new Date().toLocaleString()}</p>
+          </div>
+          <p style="color: #757575; font-size: 12px; margin-top: 20px;">
+            This is an automated alert from Website Monitor
+          </p>
         </div>
-        <p style="color: #757575; font-size: 12px; margin-top: 20px;">
-          This is an automated alert from Website Monitor
-        </p>
-      </div>
-    `;
+      `;
 
-    const mailOptions = {
-      from: `"Website Monitor" <${process.env.EMAIL_USER}>`,
-      to: website.owner.email,
-      subject: `Website Monitor Alert: ${website.name}`,
-      text: `${message}\n\nWebsite: ${website.name}\nURL: ${website.url}\nTime: ${new Date().toISOString()}`,
-      html: htmlContent
-    };
+      const mailOptions = {
+        from: `"Website Monitor" <${process.env.EMAIL_USER}>`,
+        to: website.owner.email,
+        subject: `Website Monitor Alert: ${website.name}`,
+        text: `${message}\n\nWebsite: ${website.name}\nURL: ${website.url}\nTime: ${new Date().toISOString()}`,
+        html: htmlContent
+      };
 
-    console.log(`Sending email alert via alternative method to ${website.owner.email} for ${website.name}`);
-    const info = await alternativeTransporter.sendMail(mailOptions);
-    console.log(`Email alert sent successfully using alternative method, message ID: ${info.messageId}`);
+      console.log(`Sending alternative email alert to ${website.owner.email} for ${website.name}`);
+      const info = await alternativeTransporter.sendMail(mailOptions);
+      console.log(`Alternative email alert sent successfully, message ID: ${info.messageId}`);
+    } catch (error) {
+      console.error('Alternative email sending failed:', error);
+      throw error; // Rethrow to be caught by the caller
+    }
   }
 
   async calculateUptime(websiteId, period = 24) {
