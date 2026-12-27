@@ -31,7 +31,7 @@ const Register = () => {
       setLoading(true);
 
       await register(username, email, password);
-      navigate('/');
+      navigate('/dashboard');
     } catch (err) {
       console.error('Registration error:', err.response ? err.response.data : err.message);
       setError(err.response?.data?.message || 'Failed to create an account. Please try again.');
